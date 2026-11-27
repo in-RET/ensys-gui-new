@@ -41,45 +41,6 @@
     }
 }
 
-// Specific to results page
-.header-results {
-    @include flex-row-justify-center;
-    height: $header-dashboard-height;
-    margin-bottom: $header-dashboard-margin-bottom;
-
-    & > div {
-        width: 100%;
-        @include flex-row-space-between;
-        @include section-width;
-        align-items: flex-end;
-    }
-
-    .header__title {
-        flex: 1;
-    }
-
-    .header__scenario {
-        select {
-            min-width: 20rem;
-        }
-    }
-
-    .header__export {
-        @include flex-column;
-        justify-content: flex-end;
-
-        .btn .icon {
-            font-size: 1.5rem;
-            vertical-align: middle;
-        }
-    }
-
-    .project-title {
-        font-weight: 300;
-        color: $primary-color-2;
-    }
-}
-
 header {
     height: 60px;
 }
