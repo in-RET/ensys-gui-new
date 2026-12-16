@@ -41,7 +41,7 @@
             </ng-container>
 
             <button
-                class="btn btn--small btn-outline-primary btn--previous"
+                class="btn btn--small btn-outline-primary"
                 title="Scenario Setup"
                 (click)="onGoToSetupPage()"
             >
@@ -49,11 +49,11 @@
             </button>
 
             <button
-                class="btn btn--small btn-outline-primary btn--previous d-none"
+                class="btn btn--small btn-outline-error"
                 title="Scenario Setup"
-                (click)="onGoToSetupPage()"
+                (click)="onRemoveScenario()"
             >
-                <i class="back"></i>
+                Remove
             </button>
         </div>
     </div>

@@ -7,9 +7,13 @@ import {
     ViewChild,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import Drawflow, { DrawflowNode } from 'drawflow';
+import { finalize } from 'rxjs';
 import { ContentLayoutService } from '../../../core/layout/services/content-layout.service';
 import { InputType } from '../../../shared/models/generic.model';
+import { AlertService } from '../../../shared/services/alert.service';
+import { LoadingService } from '../../../shared/services/loading.service';
 import { ToastService } from '../../../shared/services/toast.service';
 import { IconType } from '../models/node.model';
 import { ScenarioUpdatedModel } from '../models/scenario.model';
@@ -112,7 +116,13 @@ export class ScenarioEnergyDesignComponent {
     flowService = inject(FlowService);
     toastService = inject(ToastService);
     modalStateService = inject(ModalStateService);
-    private scenarioStateService = inject(ScenarioStateService);
+    scenarioStateService = inject(ScenarioStateService);
+    alertService = inject(AlertService);
+    loadingService = inject(LoadingService);
+    router = inject(Router);
+
+
+
 
     toggleFullScreen() {
         this.isFullscreen = !this.isFullscreen;
@@ -459,6 +469,42 @@ export class ScenarioEnergyDesignComponent {
 
     onScenarioConfigurationClosed() {
         this.modalStateService.closeScenarioConfiguration();
+    }
+
+    async onRemoveScenario(scenarioId: number) {
+        if (
+            await this.alertService.confirm(
+                `Are you sure delete this scenario?`,
+                'Delete',
+                undefined,
+                undefined,
+                'error',
+            )
+        ) {
+            this.loadingService.start();
+
+            this.scenarioService
+                .deleteScenario(scenarioId)
+                .pipe(finalize(() => this.loadingService.stop()))
+                .subscribe({
+                    next: (value) => {
+                        if (value.success) {
+                            this.toastService.success(
+                                `The scenario was deleted.`,
+                            );
+
+                            this.router.navigate(['/explore']);
+
+                        } else this.toastService.error('An error occured.');
+                    },
+                    error: (err) => {
+                        this.toastService.error(
+                            err.error.detail ||
+                            'An error occured while deleting scenario.',
+                        );
+                    },
+                });
+        }
     }
 
     ngOnDestroy() {
