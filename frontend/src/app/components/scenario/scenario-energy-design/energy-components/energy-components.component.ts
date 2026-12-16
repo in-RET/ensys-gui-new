@@ -21,10 +21,13 @@ export class EnergyComponentsComponent {
     energyDesignService = inject(EnergyDesignService);
     scenarioStateService = inject(ScenarioStateService);
     modalStateService = inject(ModalStateService);
+    components: any;
 
-    @Input() components: any;
+
+    @Input() scenarioId: number | undefined;
     @Output('touchEnd') touchEnd: EventEmitter<any> = new EventEmitter();
     @Output() goToSetupPage: EventEmitter<void> = new EventEmitter<void>();
+    @Output() removeScenario: EventEmitter<number> = new EventEmitter<number>();
 
     _touchEnd(e: any) {
         // this.touchEnd.emit(e);
@@ -32,6 +35,7 @@ export class EnergyComponentsComponent {
 
     ngOnInit() {
         this.loadEnergyComponents();
+
     }
 
     ngAfterViewInit() {
@@ -65,7 +69,7 @@ export class EnergyComponentsComponent {
         });
     }
 
-    // onOpenSetupModal() {
-    //     this.modalStateService.openSetup();
-    // }
+    onRemoveScenario() {
+        this.removeScenario.emit(this.scenarioId);
+    }
 }

@@ -6,26 +6,4 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
-    // & > div {
-    //     // @include flex-row;
-    //     width: 100%;
-    // }
-
-    // &__left,
-    // &__right {
-    //     flex: 1;
-    // }
-
-    .btn--previous {
-        border: none;
-    }
-
-    // &__right a {
-    //     float: right;
-    // }
 }
-
-// ::ng-deep .step-footer {
-//     display: flex;
-// }

@@ -1,7 +1,9 @@
 <div class="system-design">
     <app-energy-components
         *ngIf="!isFullscreen"
+        [scenarioId]="scenarioStateService.getScenarioData()?.scenario?.id"
         (goToSetupPage)="onGoToSetupPage()"
+        (removeScenario)="onRemoveScenario($event)"
     />
 
     <app-energy-drawflow
@@ -24,7 +26,6 @@
         (onShowModal_IconPicker)="onShowModal_IconPicker($event)"
         (onShowModal)="onShowModal($event)"
         (onShowModal_Range)="onRangeOpened($event)"
-
     />
 
     <app-flow-form-modal
