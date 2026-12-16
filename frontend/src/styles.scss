@@ -2,6 +2,65 @@
 
 @use "static/scss/main.scss" as *;
 @use "static/scss/abstracts/mixins" as *;
+@use "static/scss/abstracts/variables" as variables;
+
+:root {
+    --hsn-blue: #{variables.$hsn-blue};
+    --hsn-green: #{variables.$hsn-green};
+    --hsn-blue-light: #{variables.$hsn-blue-light};
+    --hsn-green-light: #{variables.$hsn-green-light};
+    --hsn-red: #{variables.$hsn-red};
+    --hsn-turquoise: #{variables.$hsn-turquoise};
+    --hsn-orange: #{variables.$hsn-orange};
+    --hsn-red-light: #{variables.$hsn-red-light};
+    --hsn-turquoise-light: #{variables.$hsn-turquoise-light};
+    --hsn-orange-light: #{variables.$hsn-orange-light};
+    --hsn-blue-gradient: #{variables.$hsn-blue-gradient};
+    --hsn-green-gradient: #{variables.$hsn-green-gradient};
+    --hsn-red-gradient: #{variables.$hsn-red-gradient};
+    --hsn-turquoise-gradient: #{variables.$hsn-turquoise-gradient};
+    --hsn-turquoise-gradient-transparent: #{variables.$hsn-turquoise-gradient-transparent};
+    --hsn-orange-gradient: #{variables.$hsn-orange-gradient};
+    --primary-color-1: #{variables.$primary-color-1};
+    --primary-color-1-light: #{variables.$primary-color-1-light};
+    --primary-color-1-dark: #{variables.$primary-color-1-dark};
+    --primary-color-2: #{variables.$primary-color-2};
+    --primary-color-2-light: #{variables.$primary-color-2-light};
+    --success-color: #{variables.$success-color};
+    --success-color-light: #{variables.$success-color-light};
+    --error-color: #{variables.$error-color};
+    --error-color-light: #{variables.$error-color-light};
+    --info-color: #{variables.$info-color};
+    --info-color-light: #{variables.$info-color-light};
+    --warning-color: #{variables.$warning-color};
+    --warning-color-light: #{variables.$warning-color-light};
+    --primary-gray-color-1: #{variables.$primary-gray-color-1};
+    --primary-gray-color-2: #{variables.$primary-gray-color-2};
+    --primary-gray-color-3: #{variables.$primary-gray-color-3};
+    --primary-gray-color-4: #{variables.$primary-gray-color-4};
+    --white: #{variables.$white};
+    --black: #{variables.$black};
+    --secondary-gray-color-1: #{variables.$secondary-gray-color-1};
+    --secondary-gray-color-2: #{variables.$secondary-gray-color-2};
+    --pending-color: #{variables.$pending-color};
+    --pending-color-light: #{variables.$pending-color-light};
+    --disabled-color: #{variables.$disabled-color};
+    --dashboard-profitable-value: #{variables.$dashboard-profitable-value};
+    --dashboard-inadequate-value: #{variables.$dashboard-inadequate-value};
+    --text-color-main: #{variables.$text-color-main};
+    --text-color-secondary: #{variables.$text-color-secondary};
+    --text-color-a-main: #{variables.$text-color-a-main};
+    --text-color-a-main-hover: #{variables.$text-color-a-main-hover};
+    --text-color-a-sec: #{variables.$text-color-a-sec};
+    --text-color-a-sec-hover: #{variables.$text-color-a-sec-hover};
+    --text-color-invert: #{variables.$text-color-invert};
+    --component-border-color--source: #{variables.$component-border-color--source};
+    --component-border-color--providers: #{variables.$component-border-color--providers};
+    --component-border-color--conversion: #{variables.$component-border-color--conversion};
+    --component-border-color--storage: #{variables.$component-border-color--storage};
+    --component-border-color--sink: #{variables.$component-border-color--sink};
+    --component-border-color--bus: #{variables.$component-border-color--bus};
+}
 
 html,
 body {

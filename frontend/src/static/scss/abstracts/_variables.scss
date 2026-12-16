@@ -1,8 +1,44 @@
 // Colors
-$primary-color-1: #1f567d;
-$primary-color-1-dark: #17405c;
+$hsn-blue: #004f9e;
+$hsn-green: #159934;
+$hsn-blue-light: #0077ba;
+$hsn-green-light: #3aa935;
+$hsn-red: #b80a28;
+$hsn-turquoise: #00767c;
+$hsn-orange: #bb4107;
+$hsn-red-light: #e4003a;
+$hsn-turquoise-light: #009993;
+$hsn-orange-light: #ea5a0b;
+
+$hsn-blue-gradient: linear-gradient(135deg, $hsn-blue, $hsn-blue-light);
+$hsn-green-gradient: linear-gradient(135deg, $hsn-green, $hsn-green-light);
+$hsn-red-gradient: linear-gradient(135deg, $hsn-red, $hsn-red-light);
+$hsn-turquoise-gradient: linear-gradient(
+    135deg,
+    $hsn-turquoise,
+    $hsn-turquoise-light
+);
+$hsn-turquoise-gradient-transparent: linear-gradient(
+    135deg,
+    #{$hsn-turquoise}00,
+    #{$hsn-turquoise-light}47
+);
+$hsn-orange-gradient: linear-gradient(135deg, $hsn-orange, $hsn-orange-light);
+
+$primary-color-1: $hsn-blue;
+$primary-color-1-light: $hsn-blue-light;
+$primary-color-1-dark: #003f7d;
 $primary-color-2: #343434;
 $primary-color-2-light: #8c8c8c;
+
+$success-color: $hsn-green;
+$success-color-light: $hsn-green-light;
+$error-color: $hsn-red;
+$error-color-light: $hsn-red-light;
+$info-color: $hsn-turquoise;
+$info-color-light: $hsn-turquoise-light;
+$warning-color: $hsn-orange;
+$warning-color-light: $hsn-orange-light;
 
 $primary-gray-color-1: #f4f7f9;
 $primary-gray-color-2: #e3eaee;
@@ -14,13 +50,12 @@ $black: #000;
 $secondary-gray-color-1: #e4e4e4;
 $secondary-gray-color-2: #d6d6d6;
 
-$error-color: #9a031e;
-$success-color: #09bc8a;
-$pending-color: #ec9a29;
+$pending-color: $warning-color;
+$pending-color-light: $warning-color-light;
 $disabled-color: $primary-gray-color-3;
 
-$dashboard-profitable-value: #20a10b;
-$dashboard-inadequate-value: #a10b0b;
+$dashboard-profitable-value: $hsn-green;
+$dashboard-inadequate-value: $hsn-red;
 
 // Text
 $text-color-main: $primary-color-2;
@@ -32,8 +67,8 @@ $text-color-a-sec: $primary-color-2;
 $text-color-a-sec-hover: $primary-color-2-light;
 $text-color-invert: $white;
 
-$box-shadow-frame: 0px 0px 16px rgba(31, 86, 125, 0.08);
-$box-shadow-form: 0 0 0 0.25rem rgba(31, 86, 125, 0.1);
+$box-shadow-frame: 0 0 16px rgba(0, 79, 158, 0.08);
+$box-shadow-form: 0 0 0 0.25rem rgba(0, 79, 158, 0.1);
 
 // Media-breaks
 $small-screen: 640px;
@@ -41,18 +76,49 @@ $medium-screen: 992px;
 $large-screen: 1250px;
 $xlarge-screen: 1500px;
 
-// Typography {
-$main-font-family: lato, Arial, Helvetica, sans-serif;
+// Typography
+$font-family-sans: "Roboto", Arial, Helvetica, sans-serif;
+$font-family-serif: "Roboto Slab", Georgia, serif;
+$main-font-family: $font-family-sans;
+
+$font-style-normal: normal;
+$font-style-italic: italic;
+$font-weight-thin: 100;
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+$font-weight-semibold: 600;
+$font-weight-extrabold: 800;
+$font-weight-black: 900;
+
+$font-size-base: 1rem;
+$font-size-h1: $font-size-base * 5;
+$font-size-h2: $font-size-base * 1.5;
+$font-size-h3: $font-size-base;
+$font-size-body: $font-size-base;
+$font-weight-h1: $font-weight-black;
+$font-weight-h2: $font-weight-black;
+$font-weight-h3: $font-weight-semibold;
+$font-weight-body: $font-weight-regular;
+$font-family-h3: $font-family-serif;
+$font-family-emphasis: $font-family-serif;
+$font-weight-emphasis: $font-weight-extrabold;
+$letter-spacing-category: 0.005em;
+$letter-spacing-emphasis: 0.05em;
+$line-height-heading: 1.2;
+$line-height-body: 1.5;
+
 $font-size-large: 1.953rem; // 31.25px
-$font-size-medium-2: 1.563rem; // 25px
+$font-size-medium-2: $font-size-h2;
 $font-size-medium: 1.25rem; // 20px
-$font-size-normal: 1rem; // 16px
+$font-size-normal: $font-size-base;
 $font-size-small: 0.875rem;
 $font-size-xsmall: 0.75rem;
 
-$line-height-normal: 1.75rem;
-$letter-spacing-small: 0.01rem;
-$letter-spacing-normal: 0.03rem;
+$line-height-normal: $line-height-body;
+$letter-spacing-small: 0;
+$letter-spacing-normal: 0;
 
 // Nav
 $top-nav-padding-xsmall: 1rem;

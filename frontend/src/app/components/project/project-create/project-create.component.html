@@ -1,10 +1,12 @@
 <div>
     <section class="d-flex py-1 px-3 mb-3">
-        <div>
-            <div>
-                <a [routerLink]="['/explore/projects']"> < Projects</a>
-            </div>
-        </div>
+        <button
+            class="btn btn-outline-primary btn--small"
+            type="button"
+            [routerLink]="['/explore/projects']"
+        >
+            <strong>< Projects</strong>
+        </button>
     </section>
 
     <section class="project-setup two-columns p-3 mb-3">
@@ -198,7 +200,7 @@
 
     <div class="d-flex" style="justify-content: center">
         <button
-            class="btn btn--medium"
+            class="btn btn--success btn--medium"
             type="submit"
             [disabled]="!form.valid"
             (click)="submitProject()"

@@ -55,8 +55,8 @@ export class ProjectItemComponent implements OnInit {
     loading: {
         scenarios: boolean;
     } = {
-        scenarios: false,
-    };
+            scenarios: false,
+        };
     sortOptions: string[] = [
         'A-Z',
         'Z-A',
@@ -85,7 +85,7 @@ export class ProjectItemComponent implements OnInit {
     scenarioStateService = inject(ScenarioStateService);
     exploreService = inject(ExploreService);
 
-    ngOnInit() {}
+    ngOnInit() { }
 
     loadScenarios() {
         this.loading.scenarios = true;
@@ -107,10 +107,10 @@ export class ProjectItemComponent implements OnInit {
                                 timeStep: element.time_steps,
                                 constraints:
                                     element.constraints &&
-                                    typeof element.constraints === 'string'
+                                        typeof element.constraints === 'string'
                                         ? (JSON.parse(
-                                              element.constraints,
-                                          ) as ConstraintRow[])
+                                            element.constraints,
+                                        ) as ConstraintRow[])
                                         : [],
                                 date_created: element.date_created,
                                 date_updated: element.date_updated,
@@ -163,7 +163,7 @@ export class ProjectItemComponent implements OnInit {
     async onDeleteProject(id: number) {
         if (
             await this.alertService.confirm(
-                'This will also delete all related project data.',
+                'This will also delete all related project data!',
                 'Delete',
                 undefined,
                 undefined,
@@ -178,6 +178,11 @@ export class ProjectItemComponent implements OnInit {
             await this.alertService.confirm(
                 `Are you sure you want to duplicate project ${this.project.name}?`,
                 'Duplicate',
+                undefined,
+                undefined,
+                'question'
+
+
             )
         )
             this.duplicateProject.emit(id);

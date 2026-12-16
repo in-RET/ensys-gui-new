@@ -1,8 +1,7 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
 
-.projects-empty,
-.scenario-empty {
+.projects-empty {
     @include flex-row-justify-center;
 
     & > div {

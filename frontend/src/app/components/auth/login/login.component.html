@@ -1,16 +1,12 @@
 <main class="w-100 m-auto signup">
-    <div
-        class="d-flex justify-content-center gap-2"
+    <button
+        class="btn btn-outline-primary btn--small"
+        type="button"
+        [routerLink]="['/']"
         style="position: absolute; top: 0; left: 0; margin: 1rem"
     >
-        <button
-            class="btn btn--success btn--small"
-            type="button"
-            [routerLink]="['/']"
-        >
-            Home
-        </button>
-    </div>
+        Home
+    </button>
 
     <form class="signup-frame" [formGroup]="form">
         <div class="signup-frame__img">
@@ -78,7 +74,7 @@
         </div>
 
         <button
-            class="btn btn--large"
+            class="btn btn--primary btn--large"
             type="submit"
             (click)="logIn()"
             [disabled]="!form.valid || loading"

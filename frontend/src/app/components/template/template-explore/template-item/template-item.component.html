@@ -1,8 +1,8 @@
 <section
-    class="project border border-secondary-subtle rounded-3"
+    class="template border border-secondary-subtle rounded-3"
     id="template-{{ template.id }}"
 >
-    <div class="project">
+    <div class="template">
         <div class="details">
             <h2 class="name text-break">{{ template.name }}</h2>
             <span class="icon-pin" aria-hidden="true"></span>
@@ -25,7 +25,7 @@
     </div>
 
     <!-- Scenario List -->
-    <div class="project__scenarios text-center">
+    <div class="template__scenarios text-center">
         <div
             class="collapse"
             #collapse="ngbCollapse"
@@ -54,7 +54,9 @@
                 </ng-container>
 
                 <ng-template #noData>
-                    <span class="text-muted p-2">No scenarios available!</span>
+                    <span class="text-muted p-2 w-100">
+                        No scenarios available!
+                    </span>
                 </ng-template>
             </ng-template>
         </div>

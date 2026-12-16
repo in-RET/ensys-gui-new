@@ -4,14 +4,51 @@ body {
     font-family: $main-font-family !important;
     color: $text-color-main;
     letter-spacing: $letter-spacing-small;
+    line-height: $line-height-body;
 }
 
 p {
-    line-height: $line-height-normal;
+    font-size: $font-size-body;
+    font-weight: $font-weight-body;
+    line-height: $line-height-body;
+    text-align: justify;
+    text-align-last: left;
 }
 
-h1,
-h2,
+h1 {
+    font-size: $font-size-h1;
+    font-weight: $font-weight-h1;
+    line-height: $line-height-heading;
+    letter-spacing: 0;
+}
+
+h2 {
+    font-size: $font-size-h2;
+    font-weight: $font-weight-h2;
+    line-height: $line-height-heading;
+    letter-spacing: 0;
+}
+
 h3 {
-    letter-spacing: $letter-spacing-normal;
+    font-family: $font-family-h3;
+    font-size: $font-size-h3;
+    font-weight: $font-weight-h3;
+    font-variant-caps: all-small-caps;
+    line-height: $line-height-body;
+    letter-spacing: $letter-spacing-category;
+}
+
+.text-emphasis {
+    font-family: $font-family-emphasis;
+    font-size: $font-size-body;
+    font-weight: $font-weight-emphasis;
+    text-transform: uppercase;
+    line-height: $line-height-body;
+    letter-spacing: $letter-spacing-emphasis;
+}
+
+@media screen and (max-width: $small-screen) {
+    h1 {
+        font-size: $font-size-base * 3;
+    }
 }

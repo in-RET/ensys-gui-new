@@ -1,32 +1,60 @@
 .scenario-item {
     height: 30px;
 
-    .__actions {
-        display: none;
+    .title-wrapper {
+        flex: 1;
+        overflow: hidden;
+        min-width: 0;
 
-        .copy span {
-            color: var(--bs-primary);
-        }
-        .delete span {
-            color: var(--bs-danger);
-        }
-
-        gap: 5px;
-    }
-
-    &:hover {
-        .scenario_item {
-            background: var(--bs-primary-bg-subtle) !important;
-        }
-        .__actions {
+        .title-track {
             display: flex;
+            width: max-content;
         }
-        .property {
-            display: none;
+
+        .title-sequence {
+            flex-shrink: 0;
+            padding-right: var(--title-wrapper-width);
         }
 
         .title {
-            color: var(--bs-primary);
+            display: inline-block;
+            white-space: nowrap;
         }
+
+        .title-copy {
+            visibility: hidden;
+        }
+    }
+
+    .__actions {
+        flex-shrink: 0;
+        width: max-content;
+
+        display: none;
+        gap: 5px;
+
+        .btn--action {
+            font-size: 1.25rem;
+        }
+    }
+
+    &.is-hovered.is-overflowing {
+        .title-track {
+            animation: scroll-text 6s linear infinite;
+        }
+
+        .title-copy {
+            visibility: visible;
+        }
+    }
+}
+
+@keyframes scroll-text {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(var(--title-scroll-distance));
     }
 }

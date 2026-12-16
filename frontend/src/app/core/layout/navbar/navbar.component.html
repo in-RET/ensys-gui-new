@@ -36,7 +36,7 @@
             >
                 <button
                     type="button"
-                    class="btn btn--transparent"
+                    class="btn btn-outline-primary"
                     id="dropdownBasic1"
                     ngbDropdownToggle
                 >
@@ -61,17 +61,21 @@
 
         <ng-container *ngIf="!user.is_authenticated">
             <div class="text-end d-flex gap-2 h-100">
-                <button type="button" class="btn" [routerLink]="['auth/login']">
+                <button
+                    type="button"
+                    class="btn btn-outline-primary"
+                    [routerLink]="['auth/login']"
+                >
                     Login
                 </button>
 
-                <button
+                <!-- <button
                     type="button"
-                    class="btn btn--hollow"
+                    class="btn btn-outline-primary"
                     [routerLink]="['auth/signup']"
                 >
                     Sign Up
-                </button>
+                </button> -->
             </div>
         </ng-container>
     </div>

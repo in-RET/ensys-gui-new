@@ -13,22 +13,6 @@
         overflow-y: auto;
     }
 
-    .components__title {
-        @include flex-column-justify-center;
-        height: 2.85rem;
-        background-color: $white;
-        padding: 1rem;
-
-        h2 {
-            padding: 0;
-            margin: 0;
-            font-size: $font-size-normal;
-            color: $primary-color-2;
-            font-weight: 700;
-            display: inline-block;
-        }
-    }
-
     .components__content {
         padding: 0.5rem 1rem;
         display: flex;
@@ -98,10 +82,6 @@
             left: 0;
             padding: 1rem;
             background-color: $white;
-
-            .load-scenario {
-                padding-right: 1rem;
-            }
 
             .form-select {
                 font-size: $font-size-small;

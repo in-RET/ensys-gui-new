@@ -1,5 +1,6 @@
 @use "../abstracts/variables" as *;
 @use "../abstracts/mixins" as *;
+@use "sass:list";
 
 /* =========================================================
    Button base
@@ -7,7 +8,6 @@
 
 .btn {
     display: inline-block;
-    background-color: $primary-color-1;
     color: $white;
     border-radius: $button-border-radius;
     letter-spacing: $letter-spacing-normal;
@@ -21,12 +21,6 @@
     &:active {
         color: $white !important;
         text-decoration: none;
-    }
-
-    &:hover,
-    &:focus,
-    &:active {
-        background-color: $primary-color-1-dark !important;
     }
 
     .icon {
@@ -59,60 +53,6 @@
      Variants
   ===================================================== */
 
-    &--filled {
-        color: $white !important;
-    }
-
-    &--hollow,
-    &--transparent,
-    &--action {
-        background-color: transparent;
-        color: $primary-color-1 !important;
-
-        &:hover,
-        &:focus,
-        &:active {
-            background-color: $primary-gray-color-1 !important;
-            color: $primary-color-1-dark !important;
-            border-color: $primary-color-1;
-        }
-    }
-
-    &--hollow {
-        border: 1px solid $primary-color-1;
-    }
-
-    &--transparent {
-        font-weight: 700;
-    }
-
-    &--action {
-        color: $primary-color-2;
-        width: auto;
-        padding: 0;
-
-        &:link,
-        &:visited {
-            color: $primary-color-2 !important;
-        }
-
-        &:hover,
-        &:focus,
-        &:active {
-            color: $primary-color-2-light !important;
-        }
-
-        &:focus {
-            box-shadow: 0 0 0 0.25rem rgba(0, 0, 0, 0.25);
-        }
-    }
-
-    &--hollow#{&}--action {
-        border-color: $primary-color-1;
-        color: $primary-color-1 !important;
-        font-weight: 700;
-    }
-
     /* =====================================================
      States
   ===================================================== */
@@ -124,28 +64,75 @@
 
     &--pending {
         @include btn-background-color($pending-color);
-        color: $black;
 
         &:focus {
-            box-shadow: 0 0 0 0.25rem rgba(236, 154, 41, 0.25);
+            box-shadow: 0 0 0 0.25rem rgba($pending-color, 0.25);
+        }
+    }
+
+    &--primary {
+        @include btn-background-color($primary-color-1);
+
+        &:hover,
+        &:focus,
+        &:active {
+            background-color: $hsn-blue-light !important;
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 0.25rem rgba($primary-color-1, 0.25);
         }
     }
 
     &--success {
         @include btn-background-color($success-color);
-        // color: $black;
+
+        &:hover,
+        &:focus,
+        &:active {
+            background-color: $hsn-green-light !important;
+        }
 
         &:focus {
-            box-shadow: 0 0 0 0.25rem rgba(9, 188, 138, 0.25);
+            box-shadow: 0 0 0 0.25rem rgba($success-color, 0.25);
         }
     }
 
     &--error {
         @include btn-background-color($error-color);
-        color: $white;
 
         &:focus {
-            box-shadow: 0 0 0 0.25rem rgba(154, 3, 30, 0.25);
+            box-shadow: 0 0 0 0.25rem rgba($error-color, 0.25);
+        }
+    }
+
+    &--action {
+        &:hover,
+        &:focus,
+        &:active {
+            background-color: $primary-gray-color-2 !important;
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 0.25rem rgba($primary-color-1, 0.25);
+        }
+
+        &--ghost {
+            background: transparent !important;
+            color: unset !important;
+            border: unset !important;
+
+            &:hover,
+            &:focus,
+            &:active {
+                color: #fff !important;
+                background: transparent !important;
+
+                &::before,
+                ::before {
+                    color: #fff !important;
+                }
+            }
         }
     }
 
@@ -153,20 +140,102 @@
      Icon button
   ===================================================== */
 
-    &--icon::before {
-        content: "";
-        position: relative;
-        display: inline-block;
-        width: 1rem;
-        height: 1rem;
-        background-repeat: no-repeat;
-        background-size: cover;
-        top: 0.15rem;
-        left: -0.5rem;
-    }
+    // &--icon::before {
+    //     content: "";
+    //     position: relative;
+    //     display: inline-block;
+    //     width: 1rem;
+    //     height: 1rem;
+    //     background-repeat: no-repeat;
+    //     background-size: cover;
+    //     top: 0.15rem;
+    //     left: -0.5rem;
+    // }
 
-    &.hidden {
-        visibility: hidden;
+    // &.hidden {
+    //     visibility: hidden;
+    // }
+}
+
+$button-outline-variants: (
+    "primary": (
+        $primary-color-1,
+        $white,
+    ),
+    "secondary": (
+        $primary-gray-color-4,
+        $white,
+    ),
+    "success": (
+        $success-color,
+        $black,
+    ),
+    "danger": (
+        $error-color,
+        $white,
+    ),
+    "warning": (
+        $pending-color,
+        $white,
+    ),
+    "info": (
+        $hsn-blue-light,
+        $white,
+    ),
+    "light": (
+        $primary-gray-color-1,
+        $text-color-main,
+    ),
+    "dark": (
+        $primary-color-2,
+        $white,
+    ),
+    "pending": (
+        $pending-color,
+        $white,
+    ),
+    "error": (
+        $error-color,
+        $white,
+    ),
+);
+
+@each $variant, $variant-colors in $button-outline-variants {
+    $color: list.nth($variant-colors, 1);
+    $filled-text-color: list.nth($variant-colors, 2);
+
+    .btn.btn-outline-#{$variant} {
+        background-color: transparent !important;
+        border: 1px solid $color;
+        color: $color !important;
+
+        &:link,
+        &:visited {
+            background-color: transparent !important;
+            border-color: $color;
+            color: $color !important;
+        }
+
+        &:focus {
+            box-shadow: 0 0 0 0.25rem rgba($color, 0.25);
+        }
+
+        &:hover,
+        &:active,
+        &:focus,
+        &.active {
+            background-color: $color !important;
+            border-color: $color !important;
+            color: $filled-text-color !important;
+        }
+
+        &:disabled,
+        &.disabled {
+            background-color: transparent !important;
+            border-color: $disabled-color !important;
+            color: $disabled-color !important;
+            opacity: 0.65;
+        }
     }
 }
 
@@ -174,24 +243,24 @@
    Footer specificity handled once
 ========================================================= */
 
-footer {
-    .btn {
-        font-size: 1rem;
-        font-weight: 400;
-    }
-}
+// footer {
+//     .btn {
+//         font-size: 1rem;
+//         font-weight: 400;
+//     }
+// }
 
-.dropdown-menu {
-    box-shadow: $box-shadow-frame;
-    border: 1px solid $primary-gray-color-2;
-}
+// .dropdown-menu {
+//     box-shadow: $box-shadow-frame;
+//     border: 1px solid $primary-gray-color-2;
+// }
 
-.dropdown-item {
-    font-size: 1rem;
-    font-weight: 400;
+// .dropdown-item {
+//     font-size: 1rem;
+//     font-weight: 400;
 
-    &:hover,
-    &:active {
-        background-color: $primary-gray-color-2;
-    }
-}
+//     &:hover,
+//     &:active {
+//         background-color: $primary-gray-color-2;
+//     }
+// }

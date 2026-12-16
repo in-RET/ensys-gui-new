@@ -9,16 +9,24 @@
     height: 91%;
 }
 
-.dropdown button {
+.sort-dropdown.dropdown button {
     max-height: 2rem;
 
     &::after {
-        border: none;
         content: "";
+        display: inline-block;
+        border: none;
+
         background: url("../../../static/assets/icons/feather/black/align-center.svg")
             center / contain no-repeat;
         width: 16px;
         height: 16px;
+
+        transition: filter 0.3s ease;
+    }
+
+    &:hover::after {
+        filter: brightness(0) invert(1) !important;
     }
 }
 

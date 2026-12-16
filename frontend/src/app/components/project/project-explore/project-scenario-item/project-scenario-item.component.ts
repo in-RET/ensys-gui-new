@@ -1,5 +1,15 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, inject, Input, Output } from '@angular/core';
+import {
+    AfterViewInit,
+    Component,
+    ElementRef,
+    EventEmitter,
+    inject,
+    Input,
+    OnDestroy,
+    Output,
+    ViewChild,
+} from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { catchError, finalize, map, of } from 'rxjs';
 import { ResModel } from '../../../../shared/models/http.model';
@@ -28,12 +38,17 @@ import { ProjectModel } from '../../models/project.model';
     templateUrl: './project-scenario-item.component.html',
     styleUrl: './project-scenario-item.component.scss',
 })
-export class ProjectScenarioItemComponent {
+export class ProjectScenarioItemComponent implements AfterViewInit, OnDestroy {
     @Input() project!: ProjectModel;
     @Input() scenario!: ScenarioModel;
 
     @Output() deleteScenario: EventEmitter<any> = new EventEmitter<any>();
     @Output() duplicateScenario: EventEmitter<any> = new EventEmitter<any>();
+
+    @ViewChild('titleWrapper') titleWrapper!: ElementRef<HTMLElement>;
+    @ViewChild('titleTrack') titleTrack!: ElementRef<HTMLElement>;
+    @ViewChild('titleSequence') titleSequence!: ElementRef<HTMLElement>;
+    @ViewChild('titleText') titleText!: ElementRef<HTMLElement>;
 
     toastService = inject(ToastService);
     alertService = inject(AlertService);
@@ -42,6 +57,53 @@ export class ProjectScenarioItemComponent {
     router = inject(Router);
     publicService = inject(PublicService);
     loadingService = inject(LoadingService);
+
+    private titleResizeObserver?: ResizeObserver;
+
+    onTitleMouseEnter() {
+        this.updateTitleOverflow();
+        this.titleWrapper.nativeElement
+            .closest('.scenario-item')
+            ?.classList.add('is-hovered');
+    }
+
+    onTitleMouseLeave() {
+        this.titleWrapper.nativeElement
+            .closest('.scenario-item')
+            ?.classList.remove('is-hovered');
+    }
+
+    ngAfterViewInit() {
+        this.titleResizeObserver = new ResizeObserver(() =>
+            this.updateTitleOverflow(),
+        );
+        this.titleResizeObserver.observe(this.titleWrapper.nativeElement);
+        this.titleResizeObserver.observe(this.titleText.nativeElement);
+        this.updateTitleOverflow();
+    }
+
+    ngOnDestroy() {
+        this.titleResizeObserver?.disconnect();
+    }
+
+    private updateTitleOverflow() {
+        const wrapper = this.titleWrapper.nativeElement;
+        const isOverflowing =
+            this.titleText.nativeElement.getBoundingClientRect().width >
+            wrapper.clientWidth;
+
+        wrapper
+            .closest('.scenario-item')
+            ?.classList.toggle('is-overflowing', isOverflowing);
+        this.titleTrack.nativeElement.style.setProperty(
+            '--title-wrapper-width',
+            `${wrapper.clientWidth}px`,
+        );
+        this.titleTrack.nativeElement.style.setProperty(
+            '--title-scroll-distance',
+            `-${this.titleSequence.nativeElement.getBoundingClientRect().width}px`,
+        );
+    }
 
     loadScenarioData(scenario_id: number, type: UserModelingSTEP) {
         this.loadingService.start();
@@ -75,7 +137,7 @@ export class ProjectScenarioItemComponent {
                                 simulationYear: data.simulation_year,
                                 constraints:
                                     data.constraints &&
-                                    typeof data.constraints === 'string'
+                                        typeof data.constraints === 'string'
                                         ? JSON.parse(data.constraints)
                                         : null,
                                 modeling_data: modeling_data
@@ -98,7 +160,7 @@ export class ProjectScenarioItemComponent {
                                 simulationYear: data.simulation_year,
                                 constraints:
                                     data.constraints &&
-                                    typeof data.constraints === 'string'
+                                        typeof data.constraints === 'string'
                                         ? JSON.parse(data.constraints)
                                         : null,
                                 modeling_data: modeling_data
@@ -144,6 +206,9 @@ export class ProjectScenarioItemComponent {
             await this.alertService.confirm(
                 `Are you sure delete scenario ${this.scenario.name}?`,
                 'Delete',
+                undefined,
+                undefined,
+                'error',
             )
         ) {
             this.loadingService.start();
@@ -162,7 +227,7 @@ export class ProjectScenarioItemComponent {
                     error: (err) => {
                         this.toastService.error(
                             err.error.detail ||
-                                'An error occured while deleting scenario.',
+                            'An error occured while deleting scenario.',
                         );
                     },
                 });
@@ -207,7 +272,7 @@ export class ProjectScenarioItemComponent {
                     error: (err) => {
                         this.toastService.error(
                             err.error.detail ||
-                                'An error occured while duplicating scenario.',
+                            'An error occured while duplicating scenario.',
                         );
                     },
                 });
