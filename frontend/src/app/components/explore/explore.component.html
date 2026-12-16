@@ -83,10 +83,12 @@
     >
         <button
             type="button"
-            class="btn"
+            class="btn btn--primary"
             [routerLink]="['projects']"
             aria-label="Browse projects"
-            [ngClass]="{ 'btn--hollow': currentExploreRoute !== 'projects' }"
+            [ngClass]="{
+                'btn-outline-primary': currentExploreRoute !== 'projects',
+            }"
             (click)="removeFocus($event)"
         >
             Projects
@@ -94,10 +96,12 @@
 
         <button
             type="button"
-            class="btn"
+            class="btn btn--primary"
             [routerLink]="['templates']"
             aria-label="Browse templates"
-            [ngClass]="{ 'btn--hollow': currentExploreRoute !== 'templates' }"
+            [ngClass]="{
+                'btn-outline-primary': currentExploreRoute !== 'templates',
+            }"
             (click)="removeFocus($event)"
         >
             Templates
@@ -105,10 +109,10 @@
     </div>
 
     <!-- sort options -->
-    <div ngbDropdown class="d-inline-block actions-right">
+    <div ngbDropdown class="d-inline-block actions-right sort-dropdown">
         <button
             type="button"
-            class="btn btn--hollow d-flex align-items-center"
+            class="btn btn-outline-primary d-flex align-items-center"
             id="dropdownBasic1"
             ngbDropdownToggle
         >

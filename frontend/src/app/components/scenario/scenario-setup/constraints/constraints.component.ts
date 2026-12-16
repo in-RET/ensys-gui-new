@@ -30,11 +30,11 @@ export class ConstraintsComponent {
     constraintList: ConstraintRow[] = [];
     selectedConstraint!: ConstraintRow | null;
 
-    private _constraintFormInfo: { show: boolean } = { show: false };
-    set constraintFormInfo(value: { show: boolean }) {
+    private _constraintFormInfo: { show: boolean; } = { show: false };
+    set constraintFormInfo(value: { show: boolean; }) {
         this._constraintFormInfo = value;
     }
-    get constraintFormInfo(): { show: boolean } {
+    get constraintFormInfo(): { show: boolean; } {
         return this._constraintFormInfo;
     }
 
@@ -53,9 +53,9 @@ export class ConstraintsComponent {
     @Output() toggleConstraintOnFlow: EventEmitter<{
         name: string;
         status: boolean;
-    }> = new EventEmitter<{ name: string; status: boolean }>();
-    @Output() editConstraintOnFlow: EventEmitter<{ old: string; new: string }> =
-        new EventEmitter<{ old: string; new: string }>();
+    }> = new EventEmitter<{ name: string; status: boolean; }>();
+    @Output() editConstraintOnFlow: EventEmitter<{ old: string; new: string; }> =
+        new EventEmitter<{ old: string; new: string; }>();
 
     @ViewChild('constraintsForm') constraintsForm!: ConstraintsFormComponent;
 
@@ -112,7 +112,7 @@ export class ConstraintsComponent {
     async onDeleteRow(id: number): Promise<void> {
         if (
             await this.alertService.confirm(
-                `Are you sure ?`,
+                `Are you sure?`,
                 'Delete',
                 undefined,
                 undefined,
@@ -126,7 +126,7 @@ export class ConstraintsComponent {
         const i = this.constraintList.findIndex((X) => X.id == rowId);
         this.onRemoveConstraintFromFlow(
             (this.constraintList[i].values['keyword'] as string) ||
-                (this.constraintList[i].values['name'] as string),
+            (this.constraintList[i].values['name'] as string),
         );
 
         this.constraintList = this.constraintList.filter((x) => x.id !== rowId);
@@ -166,8 +166,8 @@ export class ConstraintsComponent {
         this.addConstraintToFlow.emit(constraintName);
     }
 
-    onEnableConstraintFromFlow(constraintName: string): void {}
-    onDisableConstraintToFlow(constraintName: string): void {}
+    onEnableConstraintFromFlow(constraintName: string): void { }
+    onDisableConstraintToFlow(constraintName: string): void { }
 
     onEditConstraintOnFlow(
         old_constraintName: string,

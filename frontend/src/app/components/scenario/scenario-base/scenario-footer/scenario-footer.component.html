@@ -4,7 +4,7 @@
     <footer class="step-footer p-1" style="z-index: 1">
         <div class="d-flex w-100 justify-content-between">
             <button
-                class="btn btn--medium btn--hollow btn--previous"
+                class="btn btn--medium btn-outline-primary btn--previous"
                 (click)="previous()"
                 *ngIf="
                     userModelingState.currentStep ==
@@ -41,7 +41,7 @@
                     </button>
 
                     <button
-                        class="btn btn--medium ms-auto"
+                        class="btn btn--medium btn--primary ms-auto"
                         *ngIf="
                             userModelingState.currentStep ==
                             UserModelingSTEP.SCENARIO_SETUP

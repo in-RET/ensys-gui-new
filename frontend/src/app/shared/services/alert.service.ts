@@ -1,6 +1,14 @@
 import { Injectable } from '@angular/core';
 import Swal, { SweetAlertIcon } from 'sweetalert2';
 
+const confirmButtonColors: Record<SweetAlertIcon, string> = {
+    error: 'var(--error-color)',
+    success: 'var(--success-color)',
+    warning: 'var(--warning-color)',
+    info: 'var(--info-color)',
+    question: 'var(--info-color)',
+};
+
 @Injectable({
     providedIn: 'root',
 })
@@ -91,7 +99,7 @@ export class AlertService {
                 denyButtonText,
             }),
 
-            confirmButtonColor: '#198754',
+            confirmButtonColor: confirmButtonColors[icon],
             denyButtonColor: '#0d6efd',
             cancelButtonColor: '#6c757d',
         });

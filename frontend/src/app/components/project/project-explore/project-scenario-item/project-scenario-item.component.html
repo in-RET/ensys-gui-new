@@ -1,22 +1,25 @@
-<div class="d-flex justify-content-between align-items-center scenario-item">
-    <div class="d-flex justify-content-center align-items-center gap-3">
-        <span class="form-check-label title">
-            {{ scenario.name }}
-        </span>
-
-        <div class="__actions">
-            <button class="btn p-1" (click)="loadScenarioData(scenario.id, 1)">
-                <small>Setup</small>
-            </button>
-
-            <button class="btn p-1" (click)="loadScenarioData(scenario.id, 2)">
-                <small>Design</small>
-            </button>
+<div
+    class="d-flex justify-content-between align-items-center scenario-item"
+    (mouseenter)="onTitleMouseEnter()"
+    (mouseleave)="onTitleMouseLeave()"
+>
+    <div class="title-wrapper text-start me-3" #titleWrapper>
+        <div class="title-track" #titleTrack>
+            <span class="title-sequence" #titleSequence>
+                <span class="form-check-label title" #titleText>
+                    {{ scenario.name }}
+                </span>
+            </span>
+            <span class="title-sequence title-copy" aria-hidden="true">
+                <span class="form-check-label title">
+                    {{ scenario.name }}
+                </span>
+            </span>
         </div>
     </div>
 
     <small
-        class="property text-body-secondary"
+        class="property text-body-secondary text-end"
         [title]="project.date_created | date: 'yyyy-MM-dd HH:mm:ss'"
         *ngIf="scenario.date_created"
     >
@@ -25,29 +28,37 @@
 
     <div class="__actions">
         <button
+            class="btn btn-outline-primary p-1"
+            (click)="loadScenarioData(scenario.id, 1)"
+        >
+            <small>Setup</small>
+        </button>
+
+        <button
+            class="btn btn-outline-primary p-1"
+            (click)="loadScenarioData(scenario.id, 2)"
+        >
+            <small>Design</small>
+        </button>
+
+        <button
             id="duplicate_{{ scenario.id }}"
-            class="btn btn--action action copy"
+            class="btn btn--action"
             type="button"
             value="Duplicate"
             (click)="onDuplicateScenario(scenario.id)"
         >
-            <span
-                class="d-flex justify-content-between align-items-centericon icon-duplicate p-2"
-                aria-hidden="true"
-            ></span>
+            <span class="icon-duplicate text-primary" aria-hidden="true"></span>
         </button>
 
         <button
             id="delete_{{ scenario.id }}"
-            class="btn btn--action action delete"
+            class="btn btn--action"
             type="button"
             value="Delete"
             (click)="onDeleteScenario(scenario.id)"
         >
-            <span
-                class="d-flex justify-content-between align-items-center icon icon-delete p-2"
-                aria-hidden="true"
-            ></span>
+            <span class="icon-delete text-danger" aria-hidden="true"></span>
         </button>
     </div>
 </div>

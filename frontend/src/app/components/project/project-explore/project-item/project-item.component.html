@@ -26,39 +26,31 @@
             >
 
             <div class="actions">
-                <a
-                    class="btn btn--action action d-flex"
+                <button
+                    class="btn btn--action--ghost"
                     [routerLink]="['/project/', project.id]"
                 >
-                    <span class="icon icon-edit p-2" aria-hidden="true"></span>
-                </a>
+                    <span class="icon-edit" aria-hidden="true"></span>
+                </button>
 
                 <button
                     id="duplicate_{{ project.id }}"
-                    style="margin-top: 0.25rem"
-                    class="btn btn--action action d-flex"
+                    class="btn btn--action--ghost d-flex align-items-center justify-content-center"
                     type="button"
                     value="Duplicate"
                     (click)="onDuplicateProject(project.id)"
                 >
-                    <span
-                        class="icon icon-duplicate p-2"
-                        aria-hidden="true"
-                    ></span>
+                    <span class="icon-duplicate" aria-hidden="true"></span>
                 </button>
 
                 <button
                     id="delete_{{ project.id }}"
-                    style="margin-top: 0.25rem"
-                    class="btn btn--action action d-flex"
+                    class="btn btn--action--ghost"
                     type="button"
                     value="Delete"
                     (click)="onDeleteProject(project.id)"
                 >
-                    <span
-                        class="icon icon-delete p-2"
-                        aria-hidden="true"
-                    ></span>
+                    <span class="icon-delete" aria-hidden="true"></span>
                 </button>
             </div>
         </div>
@@ -85,10 +77,13 @@
                     <!-- sort options -->
                     <ng-container *ngIf="project.scenarioList.length > 1">
                         <div class="py-1">
-                            <div ngbDropdown class="d-inline-block">
+                            <div
+                                ngbDropdown
+                                class="d-inline-block sort-dropdown"
+                            >
                                 <button
                                     type="button"
-                                    class="btn btn--hollow d-flex align-items-center"
+                                    class="btn btn-outline-primary d-flex align-items-center"
                                     id="dropdownBasic1"
                                     ngbDropdownToggle
                                 >
@@ -127,7 +122,9 @@
                 </ng-container>
 
                 <ng-template #noData>
-                    <span class="text-muted p-2">No scenarios available!</span>
+                    <span class="text-muted p-2 w-100">
+                        No scenarios available!
+                    </span>
                 </ng-template>
             </ng-template>
         </div>

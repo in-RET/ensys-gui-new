@@ -1,6 +1,6 @@
 <section>
     <div class="row g-auto border-top border-secondary py-3">
-        <h3>Constraints</h3>
+        <h2>Constraints</h2>
 
         <div class="d-flex p-3 gap-3" style="flex-direction: column">
             <div
@@ -9,7 +9,7 @@
                 *ngIf="constraintList && constraintList.length > 0"
             >
                 <button
-                    class="btn btn--medium btn--hollow"
+                    class="btn btn--medium btn-outline-primary"
                     (click)="modalConstraint_open()"
                 >
                     More
@@ -70,6 +70,7 @@
                                     <input
                                         type="checkbox"
                                         class="form-check-input"
+                                        role="button"
                                         [checked]="row.enabled"
                                     />
                                 </td>
@@ -139,7 +140,7 @@
                         >
                             <p>No Data!</p>
                             <button
-                                class="btn btn--medium btn--hollow"
+                                class="btn btn--medium btn-outline-primary"
                                 (click)="modalConstraint_open()"
                             >
                                 Add +

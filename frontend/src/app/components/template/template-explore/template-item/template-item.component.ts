@@ -24,8 +24,8 @@ export class TemplateItemComponent {
     loading: {
         scenarios: boolean;
     } = {
-        scenarios: false,
-    };
+            scenarios: false,
+        };
 
     private _template!: TemplateModel;
     @Input() set template(val: TemplateModel) {
@@ -45,7 +45,7 @@ export class TemplateItemComponent {
     alertService = inject(AlertService);
     loadingService = inject(LoadingService);
 
-    ngOnInit() {}
+    ngOnInit() { }
 
     createProjectFromTemplate(id: number) {
         this.loadingService.start();
@@ -69,7 +69,7 @@ export class TemplateItemComponent {
                 error: (err) => {
                     this.toastService.error(
                         err.error.detail ||
-                            'An error occured while creating project.',
+                        'An error occured while creating project.',
                     );
                 },
             });
