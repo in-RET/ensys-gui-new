@@ -380,6 +380,12 @@ export class EnergyDrawflowComponent {
                 const portEl = nodeElement.querySelector(`.input.${inputName}`);
                 if (!portEl) return;
 
+                const portName = node.data.ports?.inputs?.find(
+                    (port: { code: string; name: string; }) =>
+                        port.code === inputName,
+                )?.name;
+                portEl.setAttribute('title', portName ?? inputName);
+
                 // DEFAULT STATE
                 if (input.connections.length === 0) {
                     portEl.classList.add('disabled');
@@ -395,6 +401,12 @@ export class EnergyDrawflowComponent {
                     `.output.${outputName}`,
                 );
                 if (!portEl) return;
+
+                const portName = node.data.ports?.outputs?.find(
+                    (port: { code: string; name: string; }) =>
+                        port.code === outputName,
+                )?.name;
+                portEl.setAttribute('title', portName ?? outputName);
 
                 // DEFAULT STATE
                 if (output.connections.length === 0) {
@@ -846,13 +858,13 @@ export class EnergyDrawflowComponent {
     drawflow_node_add(
         nodeName: string,
         className: string,
-        connectionInputs: any,
-        connectionOutputs: any,
+        connectionInputs: number,
+        connectionOutputs: number,
         nodeData: any = {},
-        pos_x: any,
-        pos_y: any,
+        pos_x: number,
+        pos_y: number,
     ) {
-        const source_html = `
+        const source_html: string = `
             <div class="img ${nodeData.icon}"></div>
             <div class="drawflow-node__name nodeName">
                 <span>
