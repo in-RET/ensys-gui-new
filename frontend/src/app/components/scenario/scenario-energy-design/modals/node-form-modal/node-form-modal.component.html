@@ -8,7 +8,7 @@
         <button
             title="Info"
             (click)="openInfoUrl(modalInfo.url)"
-            class="btn btn--info btn--icon"
+            class="btn btn--icon"
             role="button"
         ></button>
     </div>
@@ -76,7 +76,7 @@
         *ngIf="modalInfo.formData !== null; else empty_form_actions"
     >
         <button
-            class="btn btn--info btn--medium btn-left"
+            class="btn btn-outline-info btn--medium btn-left"
             *ngIf="
                 modalInfo.connection_singleInOut &&
                 modalInfo.connection_singleInOut.in
@@ -95,7 +95,7 @@
         </button>
 
         <button
-            class="btn btn--info btn--medium btn-right"
+            class="btn btn-outline-info btn--medium btn-right"
             *ngIf="
                 modalInfo.connection_singleInOut &&
                 modalInfo.connection_singleInOut.out
