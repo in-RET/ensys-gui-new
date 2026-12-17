@@ -142,28 +142,15 @@ export class EnergyDesignService {
                     isShown: true,
                     text: `${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kW' : 'MW'}`,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable:
-                //             this.currentScenario?.sensitivityAnalysis && !oep,
-                //         onClick: () => {
-                //             callback['showModal_Range']('nominal_value');
-                //         },
-                //     },
-                // },
+
             },
         ].map((item: any) => {
             // if selected a predefined
             if (data) {
-                // item['disabled'] = false;
                 item['value'] = data[item.name.toLocaleLowerCase()];
             }
             // if selected user_defined
             else {
-                // item['disabled'] = false;
                 item['value'] = null;
             }
 
@@ -193,17 +180,7 @@ export class EnergyDesignService {
                     isShown: true,
                     text: `${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kW' : 'MW'}`,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range']('maximum');
-                //         },
-                //     },
-                // },
+
             },
             {
                 name: 'minimum',
@@ -216,17 +193,7 @@ export class EnergyDesignService {
                     isShown: true,
                     text: `${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kW' : 'MW'}`,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range']('minimum');
-                //         },
-                //     },
-                // },
+
             },
             {
                 name: 'ep_costs',
@@ -244,15 +211,7 @@ export class EnergyDesignService {
                             callback['showModal_EpCostsCalculator']();
                         },
                     },
-                    // out_block: {
-                    //     name: 'sensitivityAnalysis',
-                    //     label: 'Range',
-                    //     icon: '',
-                    //     enable: this.currentScenario?.sensitivityAnalysis,
-                    //     onClick: () => {
-                    //         callback['showModal_Range']('ep_costs');
-                    //     },
-                    // },
+
                 },
                 numberOnlyAllowed: true,
                 unit: {
@@ -272,15 +231,7 @@ export class EnergyDesignService {
                     text: `${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kW' : 'MW'}`,
                 },
                 actions: {
-                    // out_block: {
-                    //     name: 'sensitivityAnalysis',
-                    //     label: 'Range',
-                    //     icon: '',
-                    //     enable: this.currentScenario?.sensitivityAnalysis,
-                    //     onClick: () => {
-                    //         callback['showModal_Range']('existing');
-                    //     },
-                    // },
+
                 },
             },
             {
@@ -295,15 +246,7 @@ export class EnergyDesignService {
                     text: `${this.currentProject?.unit_currency} a`,
                 },
                 actions: {
-                    // out_block: {
-                    //     name: 'sensitivityAnalysis',
-                    //     label: 'Range',
-                    //     icon: '',
-                    //     enable: this.currentScenario?.sensitivityAnalysis,
-                    //     onClick: () => {
-                    //         callback['showModal_Range']('offset');
-                    //     },
-                    // },
+
                 },
             },
             {
@@ -492,19 +435,6 @@ export class EnergyDesignService {
                     isShown: true,
                     text: 'h',
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'non_convex_minimum_uptime',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'non_convex_minimum_downtime',
@@ -517,19 +447,6 @@ export class EnergyDesignService {
                     isShown: true,
                     text: 'h',
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'non_convex_minimum_downtime',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'non_convex_maximum_startups',
@@ -539,19 +456,6 @@ export class EnergyDesignService {
                 span: '4',
                 numberOnlyAllowed: true,
                 unit: null,
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'non_convex_maximum_startups',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'non_convex_maximum_shutdowns',
@@ -561,19 +465,6 @@ export class EnergyDesignService {
                 span: '4',
                 numberOnlyAllowed: true,
                 unit: null,
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'non_convex_maximum_shutdowns',
-                //             );
-                //         },
-                //     },
-                // },
             },
 
             // Boolean field
@@ -617,22 +508,8 @@ export class EnergyDesignService {
                 numberOnlyAllowed: true,
                 unit: {
                     isShown: true,
-                    text: `${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kW' : 'MW'}`,
+                    text: `${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kWh' : 'MWh'}`,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'maximum',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'minimum',
@@ -643,22 +520,8 @@ export class EnergyDesignService {
                 numberOnlyAllowed: true,
                 unit: {
                     isShown: true,
-                    text: `${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kW' : 'MW'}`,
+                    text: `${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kWh' : 'MWh'}`,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'minimum',
-                //             );
-                //         },
-                //     },
-                // },
 
             },
             {
@@ -667,20 +530,10 @@ export class EnergyDesignService {
                 label: 'ep_costs',
                 type: 'text',
                 span: 'auto',
-                // actions: [
-                //     {
-                //         name: 'ep_costs_calculator',
-                //         label: '',
-                //         icon: 'calculator',
-                //         onClick: () => {
-                //             callback['showModal_EpCostsCalculator']();
-                //         },
-                //     },
-                // ],
                 numberOnlyAllowed: true,
                 unit: {
                     isShown: true,
-                    text: `${this.currentProject?.unit_currency} ${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kW' : 'MW'}`,
+                    text: `${this.currentProject?.unit_currency} ${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kWh' : 'MWh'}`,
                 },
                 actions: {
                     in_block: {
@@ -692,18 +545,7 @@ export class EnergyDesignService {
                             callback['showModal_EpCostsCalculator']();
                         },
                     },
-                    // out_block: {
-                    //     name: 'sensitivityAnalysis',
-                    //     label: 'Range',
-                    //     icon: '',
-                    //     enable: this.currentScenario
-                    //         ?.sensitivityAnalysis,
-                    //     onClick: () => {
-                    //         callback['showModal_Range'](
-                    //             'ep_costs',
-                    //         );
-                    //     },
-                    // },
+
                 },
             },
             {
@@ -717,20 +559,6 @@ export class EnergyDesignService {
                     isShown: true,
                     text: `${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kWh' : 'MWh'}`,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'existing',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'offset',
@@ -743,20 +571,6 @@ export class EnergyDesignService {
                     isShown: true,
                     text: `${this.currentProject?.unit_currency} a`,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'offset',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'nonconvex_investment',
@@ -820,7 +634,7 @@ export class EnergyDesignService {
                 },
                 unit: {
                     isShown: true,
-                    text: `${this.currentProject?.unit_currency} ${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kW' : 'MW'}`,
+                    text: `${this.currentProject?.unit_currency} ${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kWh' : 'MWh'}`,
                 },
             },
             {
@@ -952,17 +766,6 @@ export class EnergyDesignService {
                     isShown: true,
                     text: 'h',
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range']('full_load_time_max');
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'full_load_time_min',
@@ -975,17 +778,6 @@ export class EnergyDesignService {
                     isShown: true,
                     text: 'h',
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range']('full_load_time_min');
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'integer',
@@ -1003,7 +795,6 @@ export class EnergyDesignService {
                 item['value'] = null;
             }
 
-            // item['disabled'] = oep;
             item['label'] = item['label']
                 .split(/[-_]/g)
                 .map(
@@ -1041,20 +832,6 @@ export class EnergyDesignService {
                 label: 'invest_relation_input_capacity',
                 type: 'number',
                 span: '4',
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'invest_relation_input_capacity',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'invest_relation_output_capacity',
@@ -1062,20 +839,6 @@ export class EnergyDesignService {
                 label: 'invest_relation_output_capacity',
                 type: 'number',
                 span: '4',
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'invest_relation_output_capacity',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'invest_relation_input_output',
@@ -1083,20 +846,6 @@ export class EnergyDesignService {
                 label: 'invest_relation_input_output',
                 type: 'number',
                 span: '4',
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'invest_relation_input_output',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'initial_storage_level',
@@ -1104,20 +853,6 @@ export class EnergyDesignService {
                 label: 'initial_storage_level',
                 type: 'number',
                 span: '4',
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'initial_storage_level',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'balanced',
@@ -1137,20 +872,6 @@ export class EnergyDesignService {
                     isShown: true,
                     text: `${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kWh' : 'MWh'}`,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'loss_rate',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'fixed_losses_relative',
@@ -1187,20 +908,6 @@ export class EnergyDesignService {
                     isShown: true,
                     text: `${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kWh' : 'MWh'}`,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'fixed_losses_absolute',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'inflow_conversion_factor',
@@ -1208,20 +915,6 @@ export class EnergyDesignService {
                 label: 'inflow_conversion_factor',
                 type: 'number',
                 span: '4',
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'inflow_conversion_factor',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'outflow_conversion_factor',
@@ -1229,20 +922,6 @@ export class EnergyDesignService {
                 label: 'outflow_conversion_factor',
                 type: 'number',
                 span: '4',
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'outflow_conversion_factor',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'min_storage_level',
@@ -1259,20 +938,6 @@ export class EnergyDesignService {
                     text: '0~1',
                     isShown: true,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'min_storage_level',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'max_storage_level',
@@ -1290,20 +955,6 @@ export class EnergyDesignService {
                     text: '0~1',
                     isShown: true,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'max_storage_level',
-                //             );
-                //         },
-                //     },
-                // },
             },
             {
                 name: 'storage_costs',
@@ -1315,20 +966,6 @@ export class EnergyDesignService {
                     isShown: true,
                     text: `${this.currentProject?.unit_currency} ${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kWh' : 'MWh'}`,
                 },
-                // actions: {
-                //     out_block: {
-                //         name: 'sensitivityAnalysis',
-                //         label: 'Range',
-                //         icon: '',
-                //         enable: this.currentScenario
-                //             ?.sensitivityAnalysis,
-                //         onClick: () => {
-                //             callback['showModal_Range'](
-                //                 'storage_costs',
-                //             );
-                //         },
-                //     },
-                // },
             },
         ].map((item: any) => {
             item['value'] = data ? data[item.name.toLocaleLowerCase()] : null;
@@ -1421,8 +1058,6 @@ export class EnergyDesignService {
         };
 
         const getFields = async () => {
-            // const iconList  :IconType[] = this.nodeService.getNodeIconsByType(name);
-
             switch (name.toLocaleLowerCase()) {
                 case 'source':
                     preDefinedList =
@@ -1770,20 +1405,7 @@ export class EnergyDesignService {
                                             isShown: true,
                                             text: `${this.currentProject?.unit_currency} ${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kW' : 'MW'}`,
                                         },
-                                        // {
-                                        //     out_block: {
-                                        //         name: 'sensitivityAnalysis',
-                                        //         label: 'Range',
-                                        //         icon: '',
-                                        //         enable: this.currentScenario
-                                        //             ?.sensitivityAnalysis,
-                                        //         onClick: () => {
-                                        //             callback['showModal_Range'](
-                                        //                 'nominal_storage_capacity',
-                                        //             );
-                                        //         },
-                                        //     },
-                                        // },
+
                                     ),
                                 ],
                             },
@@ -2045,21 +1667,7 @@ export class EnergyDesignService {
                         !constraint.enabled,
                         null,
                         null,
-                        // {
-                        //     out_block: {
-                        //         name: 'sensitivityAnalysis',
-                        //         label: 'Range',
-                        //         icon: '',
-                        //         enable:
-                        //             this.currentScenario?.sensitivityAnalysis &&
-                        //             !oep,
-                        //         onClick: () => {
-                        //             callback['showModal_Range'](
-                        //                 'constraint_' + fieldNameWithFullTrim,
-                        //             );
-                        //         },
-                        //     },
-                        // },
+
                     );
                 else if (
                     constraint.type === 'limit_active_flow_count_by_keyword'
@@ -2079,21 +1687,7 @@ export class EnergyDesignService {
                         !constraint.enabled,
                         null,
                         null,
-                        // {
-                        //     out_block: {
-                        //         name: 'sensitivityAnalysis',
-                        //         label: 'Range',
-                        //         icon: '',
-                        //         enable:
-                        //             this.currentScenario?.sensitivityAnalysis &&
-                        //             !oep,
-                        //         onClick: () => {
-                        //             callback['showModal_Range'](
-                        //                 'constraint_' + fieldNameWithFullTrim,
-                        //             );
-                        //         },
-                        //     },
-                        // },
+
                     );
                 else
                     return this.getField(
@@ -2111,21 +1705,7 @@ export class EnergyDesignService {
                         !constraint.enabled,
                         null,
                         null,
-                        // {
-                        //     out_block: {
-                        //         name: 'sensitivityAnalysis',
-                        //         label: 'Range',
-                        //         icon: '',
-                        //         enable:
-                        //             this.currentScenario?.sensitivityAnalysis &&
-                        //             !oep,
-                        //         onClick: () => {
-                        //             callback['showModal_Range'](
-                        //                 'constraint_' + fieldNameWithFullTrim,
-                        //             );
-                        //         },
-                        //     },
-                        // },
+
                     );
             });
     }
@@ -2223,22 +1803,7 @@ export class EnergyDesignService {
                                             isShown: true,
                                             text: `${this.currentProject?.unit_currency} ${this.currentProject?.unit_energy == EnergyUnit.KW ? 'kW' : 'MW'}`,
                                         },
-                                        // {
-                                        //     out_block: {
-                                        //         name: 'sensitivityAnalysis',
-                                        //         label: 'Range',
-                                        //         icon: '',
-                                        //         enable:
-                                        //             this.currentScenario
-                                        //                 ?.sensitivityAnalysis &&
-                                        //             !oep,
-                                        //         onClick: () => {
-                                        //             callback['showModal_Range'](
-                                        //                 'nominal_value',
-                                        //             );
-                                        //         },
-                                        //     },
-                                        // },
+
                                     ),
                                 ],
                             },
@@ -2650,7 +2215,6 @@ export class EnergyDesignService {
         };
     }
 
-    // Record<string, { min: number; max: number }>
     getFormFields_Range(fieldName: string, data: any) {
         return {
             sections: [
@@ -2824,7 +2388,6 @@ export class EnergyDesignService {
             inputs: [],
             outputs: [],
         };
-        // const ports: any = {};
         inputList.forEach((element: OrderItem, i: number) => {
             const newElm: Port = {
                 ...element,
