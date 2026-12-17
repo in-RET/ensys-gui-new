@@ -76,6 +76,18 @@
     &.arrow-left {
         background-image: url("../../../../../static/assets/icons/feather/black/arrow-left.svg");
     }
+
+    &.rotate-right {
+        background-image: url("../../../../../static/assets/icons/feather/black/rotate-cw.svg");
+        filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(211deg)
+            brightness(118%) contrast(119%);
+    }
+
+    &.refresh {
+        background-image: url("../../../../../static/assets/icons/feather/black/refresh-ccw.svg");
+        filter: invert(48%) sepia(79%) saturate(2476%) hue-rotate(211deg)
+            brightness(118%) contrast(119%);
+    }
 }
 
 ::ng-deep .drawflow .connection .main-path {
@@ -218,10 +230,6 @@
 
         &.zoom-out {
             background-image: url("../../../../../static/assets/icons/feather/white/zoom-out.svg");
-        }
-
-        &.zoom-reset {
-            background-image: url("../../../../../static/assets/icons/feather/white/refresh-ccw.svg");
         }
 
         &.full-screen {

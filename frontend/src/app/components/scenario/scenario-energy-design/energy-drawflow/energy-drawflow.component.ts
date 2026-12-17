@@ -56,6 +56,11 @@ interface ContextMenuState {
 export class EnergyDrawflowComponent {
     editor!: Drawflow;
     flowZoom: number = 1;
+    private originalPortPositions = new WeakMap<
+        HTMLElement,
+        { x: number; y: number }
+    >();
+    private connectionRedrawScheduled = false;
 
     formData!: any;
     formError: any = {
@@ -143,7 +148,10 @@ export class EnergyDrawflowComponent {
 
     private addEditorEvents() {
         this.editor.on('import', (data: any) => {
-            setTimeout(() => this.updateInputPorts(), 0);
+            setTimeout(() => {
+                this.updateInputPorts();
+                this.updateNodeOrientations();
+            }, 0);
         });
 
         this.editor.on('moduleChanged', () => {
@@ -212,6 +220,7 @@ export class EnergyDrawflowComponent {
             };
             this.connectionCreated(connection);
             this.updateInputPorts();
+            this.scheduleConnectionRedraw();
         });
 
         this.editor.on('connectionRemoved', (connection: any) => {
@@ -260,6 +269,7 @@ export class EnergyDrawflowComponent {
 
         this.editor.on('nodeMoved', (nodeId: any) => {
             this.saveCurrentDrawflow(undefined);
+            this.scheduleConnectionRedraw();
 
             const d: {
                 [nodeKey: string]: DrawflowNode;
@@ -277,6 +287,10 @@ export class EnergyDrawflowComponent {
         });
 
         this.editor.on('translate', (position: any) => { });
+
+        this.editor.on('mouseMove', () => {
+            if (this.editor.drag) this.scheduleConnectionRedraw();
+        });
 
         this.renderer.listen('window', 'click', (e: any) => {
             if (
@@ -1520,6 +1534,293 @@ export class EnergyDrawflowComponent {
         }
 
         this.cdr.detectChanges();
+    }
+
+    flipSelectedNode() {
+        this.changeNodeOrientation('flip');
+    }
+
+    rotateSelectedNode() {
+        this.changeNodeOrientation('rotate');
+    }
+
+    private changeNodeOrientation(action: 'flip' | 'rotate') {
+        if (!this.contextmenu) return;
+
+        const nodeId = this.contextmenu.nodeId;
+        const node = this.editor.drawflow.drawflow.Home.data[nodeId];
+        if (!node) return;
+
+        const classes = new Set(
+            (node.class ?? '').split(/\s+/).filter(Boolean),
+        );
+
+        if (action === 'flip') {
+            if (node.data.type !== 'genericStorage') return;
+            if (classes.has('ui-flipped')) classes.delete('ui-flipped');
+            else classes.add('ui-flipped');
+        } else {
+            const rotationClasses = [
+                'ui-rotated-90',
+                'ui-rotated-180',
+                'ui-rotated-270',
+            ];
+            const currentRotation = rotationClasses.findIndex((className) =>
+                classes.has(className),
+            );
+            rotationClasses.forEach((className) => classes.delete(className));
+
+            const currentStep = currentRotation === -1 ? 0 : currentRotation + 1;
+            const nextRotation = ((currentStep + 1) % 4) * 90;
+            if (nextRotation) classes.add(`ui-rotated-${nextRotation}`);
+        }
+
+        node.class = [...classes].join(' ');
+        this.updateNodeOrientation(nodeId);
+        this.scheduleConnectionRedraw();
+        this.saveCurrentDrawflow();
+
+        const historyResult = this.scenarioService.recordDrawflowHistory(
+            this.editor.export().drawflow.Home.data,
+        );
+        if (historyResult) {
+            this.hasMoreUndo = historyResult.hasUndo;
+            this.hasMoreRedo = historyResult.hasRedo;
+        }
+
+        this.unShowConextMenu();
+
+        if (this.scenarioStateService.getUserModelingState()?.autoUpdate)
+            this.onUpdateDrawflow();
+    }
+
+    private updateNodeOrientations() {
+        const nodes = this.editor.drawflow.drawflow[this.editor.module].data;
+        Object.values(nodes).forEach((node) =>
+            this.updateNodeOrientation(node.id),
+        );
+        this.scheduleConnectionRedraw();
+    }
+
+    private updateNodeOrientation(nodeId: number) {
+        const node = this.editor.drawflow.drawflow.Home.data[nodeId];
+        const nodeElement = document.getElementById(`node-${nodeId}`);
+        if (!node || !nodeElement) return;
+
+        const classes = (node.class ?? '').split(/\s+/);
+        const flipped = classes.includes('ui-flipped');
+        const rotationClass = classes.find((className) =>
+            /^ui-rotated-(90|180|270)$/.test(className),
+        );
+        const rotation = rotationClass
+            ? Number(rotationClass.substring('ui-rotated-'.length))
+            : 0;
+        const imageElement = nodeElement.querySelector<HTMLElement>('.img');
+        const ports = nodeElement.querySelectorAll<HTMLElement>(
+            '.input, .output',
+        );
+
+        nodeElement.classList.toggle('ui-flipped', flipped);
+        ['ui-rotated-90', 'ui-rotated-180', 'ui-rotated-270'].forEach(
+            (className) => nodeElement.classList.remove(className),
+        );
+        if (rotationClass) nodeElement.classList.add(rotationClass);
+
+        const width = nodeElement.offsetWidth;
+        const height = nodeElement.offsetHeight;
+        const nodeRect = nodeElement.getBoundingClientRect();
+        const zoom = this.editor.zoom || 1;
+        const radians = (rotation * Math.PI) / 180;
+        const cos = Math.cos(radians);
+        const sin = Math.sin(radians);
+
+        if (imageElement) {
+            imageElement.style.transform =
+                rotation || flipped
+                    ? `rotate(${rotation}deg) scaleX(${flipped ? -1 : 1})`
+                    : '';
+            imageElement.style.transformOrigin = 'center';
+        }
+
+        ports.forEach((port) => {
+            let originalPosition = this.originalPortPositions.get(port);
+            if (!originalPosition) {
+                const portRect = port.getBoundingClientRect();
+                originalPosition = {
+                    x:
+                        (portRect.left +
+                            portRect.width / 2 -
+                            nodeRect.left) /
+                        zoom,
+                    y:
+                        (portRect.top +
+                            portRect.height / 2 -
+                            nodeRect.top) /
+                        zoom,
+                };
+                this.originalPortPositions.set(port, originalPosition);
+            }
+
+            const dx =
+                (originalPosition.x - width / 2) * (flipped ? -1 : 1);
+            const dy = originalPosition.y - height / 2;
+            const x = width / 2 + dx * cos - dy * sin;
+            const y = height / 2 + dx * sin + dy * cos;
+
+            port.style.position = 'absolute';
+            port.style.left = `${x - port.offsetWidth / 2}px`;
+            port.style.top = `${y - port.offsetHeight / 2}px`;
+            port.style.right = 'auto';
+            port.style.bottom = 'auto';
+            port.style.margin = '0';
+        });
+
+        nodeElement
+            .querySelectorAll<HTMLElement>('.inputs, .outputs')
+            .forEach((portGroup) => {
+                portGroup.style.position = 'static';
+                portGroup.style.top = 'auto';
+                portGroup.style.right = 'auto';
+                portGroup.style.bottom = 'auto';
+                portGroup.style.left = 'auto';
+            });
+
+    }
+
+    private scheduleConnectionRedraw() {
+        if (this.connectionRedrawScheduled) return;
+
+        this.connectionRedrawScheduled = true;
+        requestAnimationFrame(() => {
+            this.connectionRedrawScheduled = false;
+            this.redrawConnectionRoutes();
+        });
+    }
+
+    private redrawConnectionRoutes() {
+        const nodes = this.editor.drawflow.drawflow[this.editor.module].data;
+        const canvasRect = this.editor.precanvas.getBoundingClientRect();
+        const zoom = this.editor.zoom || 1;
+
+        this.editor.container
+            .querySelectorAll<SVGElement>('.connection')
+            .forEach((connection) => {
+                const classes = Array.from(connection.classList);
+                const inputNodeClass = classes.find((name) =>
+                    name.startsWith('node_in_node-'),
+                );
+                const outputNodeClass = classes.find((name) =>
+                    name.startsWith('node_out_node-'),
+                );
+                const inputPortClass = classes.find((name) =>
+                    /^input_\d+$/.test(name),
+                );
+                const outputPortClass = classes.find((name) =>
+                    /^output_\d+$/.test(name),
+                );
+                const path = connection.querySelector<SVGPathElement>(
+                    '.main-path',
+                );
+
+                if (
+                    !inputNodeClass ||
+                    !outputNodeClass ||
+                    !inputPortClass ||
+                    !outputPortClass ||
+                    !path ||
+                    connection.querySelector('.point')
+                )
+                    return;
+
+                const inputNodeId = inputNodeClass.substring(
+                    'node_in_node-'.length,
+                );
+                const outputNodeId = outputNodeClass.substring(
+                    'node_out_node-'.length,
+                );
+                const inputNode = nodes[inputNodeId];
+                const outputNode = nodes[outputNodeId];
+                const inputElement = document
+                    .getElementById(`node-${inputNodeId}`)
+                    ?.querySelector<HTMLElement>(`.${inputPortClass}`);
+                const outputElement = document
+                    .getElementById(`node-${outputNodeId}`)
+                    ?.querySelector<HTMLElement>(`.${outputPortClass}`);
+
+                if (!inputNode || !outputNode || !inputElement || !outputElement)
+                    return;
+
+                const inputRect = inputElement.getBoundingClientRect();
+                const outputRect = outputElement.getBoundingClientRect();
+                const start = {
+                    x:
+                        (outputRect.left +
+                            outputRect.width / 2 -
+                            canvasRect.left) /
+                        zoom,
+                    y:
+                        (outputRect.top +
+                            outputRect.height / 2 -
+                            canvasRect.top) /
+                        zoom,
+                };
+                const end = {
+                    x:
+                        (inputRect.left +
+                            inputRect.width / 2 -
+                            canvasRect.left) /
+                        zoom,
+                    y:
+                        (inputRect.top +
+                            inputRect.height / 2 -
+                            canvasRect.top) /
+                        zoom,
+                };
+                const startDirection = this.getPortDirection(
+                    outputNode,
+                    'output',
+                );
+                const endDirection = this.getPortDirection(inputNode, 'input');
+                const controlLength = Math.max(
+                    40,
+                    Math.min(120, Math.hypot(end.x - start.x, end.y - start.y) * 0.4),
+                );
+                const controlStart = {
+                    x: start.x + startDirection.x * controlLength,
+                    y: start.y + startDirection.y * controlLength,
+                };
+                const controlEnd = {
+                    x: end.x + endDirection.x * controlLength,
+                    y: end.y + endDirection.y * controlLength,
+                };
+
+                path.setAttribute(
+                    'd',
+                    `M ${start.x} ${start.y} C ${controlStart.x} ${controlStart.y} ${controlEnd.x} ${controlEnd.y} ${end.x} ${end.y}`,
+                );
+            });
+    }
+
+    private getPortDirection(
+        node: DrawflowNode,
+        portType: 'input' | 'output',
+    ) {
+        const classes = (node.class ?? '').split(/\s+/);
+        const flipped = classes.includes('ui-flipped');
+        const rotationClass = classes.find((className) =>
+            /^ui-rotated-(90|180|270)$/.test(className),
+        );
+        const rotation = rotationClass
+            ? Number(rotationClass.substring('ui-rotated-'.length))
+            : 0;
+        const radians = (rotation * Math.PI) / 180;
+        const directionX = (portType === 'output' ? 1 : -1) *
+            (flipped ? -1 : 1);
+
+        return {
+            x: directionX * Math.cos(radians),
+            y: directionX * Math.sin(radians),
+        };
     }
 
     unShowConextMenu() {
