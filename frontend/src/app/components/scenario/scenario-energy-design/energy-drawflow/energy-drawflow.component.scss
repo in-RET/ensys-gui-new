@@ -124,6 +124,44 @@
     display: flex;
 }
 
+::ng-deep #drawflow.connection-mode .drawflow-node {
+    filter: grayscale(1);
+    opacity: 0.18 !important;
+    transition:
+        opacity 0.15s ease,
+        filter 0.15s ease;
+}
+
+::ng-deep #drawflow.connection-mode .drawflow-node.connection-origin,
+::ng-deep #drawflow.connection-mode .drawflow-node.connection-possible {
+    filter: none;
+    opacity: 1 !important;
+}
+
+::ng-deep #drawflow.connection-mode .connection .main-path {
+    opacity: 0.12;
+}
+
+::ng-deep #drawflow.connection-mode .connection.connection-preview .main-path {
+    filter: drop-shadow(0 0 2px rgba(22, 141, 226, 0.8));
+    opacity: 1 !important;
+    stroke: #168de2 !important;
+    stroke-width: 3px !important;
+}
+
+::ng-deep #drawflow.connection-mode .drawflow-node .input,
+::ng-deep #drawflow.connection-mode .drawflow-node .output {
+    opacity: 0.2;
+}
+
+::ng-deep #drawflow.connection-mode .connection-source-port,
+::ng-deep #drawflow.connection-mode .connection-port-possible {
+    opacity: 1 !important;
+    background-color: #168de2 !important;
+    box-shadow: 0 0 0 3px rgba(0, 150, 255, 0.55);
+    z-index: 2;
+}
+
 ::ng-deep .magnet-highlight {
     box-shadow: 0 0 5px 2px rgba(0, 150, 255, 0.6);
     border-radius: 50%;
@@ -143,7 +181,7 @@
 }
 
 ::ng-deep .outputs {
-    .output:hover {
+    .output:hover:not(.fixed) {
         box-shadow: 0 0 5px 2px rgba(0, 150, 255, 0.6);
         border-radius: 50%;
         width: 1rem !important;

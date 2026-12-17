@@ -187,13 +187,13 @@
         }
 
         .inputs {
-            bottom: $gui-component-position-btm;
+            // bottom: $gui-component-position-btm;
             left: $gui-component-position-side;
         }
 
         .outputs {
-            bottom: $gui-component-position-btm;
-            right: $gui-component-position-side;
+            // bottom: $gui-component-position-btm;
+            //right: $gui-component-position-side;
         }
 
         .inputs,
@@ -211,27 +211,24 @@
             }
 
             .input {
-                left: -22px;
-                background-color: #4ec4c4;
-
-                &.disabled {
-                    background-color: #797d7d !important;
-                    cursor: not-allowed !important;
-                    border: 1px solid #ababab;
-                    pointer-events: visible;
-                }
+                background-color: #4ec4c47e;
+                cursor: default;
             }
 
             .output {
-                background-color: #c46a4e;
-                right: -10px;
+                background-color: #c46a4e77;
+            }
 
-                &.un_used {
-                    background-color: #c46a4e73 !important;
-                    cursor: crosshair !important;
-                    border: 1px solid #047cfc;
-                    pointer-events: visible;
-                }
+            .input.fixed {
+                background-color: #4ec4c4 !important;
+                border: 1px solid #4ec4c4 !important;
+                cursor: not-allowed !important;
+            }
+
+            .output.fixed {
+                background-color: #c46a4e !important;
+                border: 1px solid #c46a4e !important;
+                cursor: not-allowed !important;
             }
         }
 
@@ -332,41 +329,8 @@
     box-shadow: 0 0 0.5rem 0.3rem #d4d4d4;
 }
 
-.system-design .drawflow .drawflow-node .inputs {
-    left: 0.5rem;
-}
-
-.system-design .drawflow .drawflow-node .outputs {
-    right: 0.5rem;
-}
-
 .system-design .drawflow .drawflow-node .inputs,
 .system-design .drawflow .drawflow-node .outputs {
     position: relative;
     top: 0.4rem;
 }
-
-.system-design .drawflow .drawflow-node .inputs .input.mirrored,
-.system-design .drawflow .drawflow-node .outputs .input.mirrored {
-    background-color: #4ec4c4;
-    left: -5px;
-}
-
-.system-design .drawflow .drawflow-node .inputs .output,
-.system-design .drawflow .drawflow-node .outputs .output {
-    background-color: #c46a4e;
-    right: -10px;
-}
-
-.system-design .drawflow .drawflow-node .inputs .output.mirrored,
-.system-design .drawflow .drawflow-node .outputs .output.mirrored {
-    background-color: #c46a4e;
-    right: 5px;
-}
-
-// .system-design .drawflow .drawflow-node .img {
-//     position: relative;
-//     display: flex;
-//     align-items: center;
-//     justify-content: center;
-// }

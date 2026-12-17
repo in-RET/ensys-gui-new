@@ -58,9 +58,11 @@ export class EnergyDrawflowComponent {
     flowZoom: number = 1;
     private originalPortPositions = new WeakMap<
         HTMLElement,
-        { x: number; y: number }
+        { x: number; y: number; }
     >();
     private connectionRedrawScheduled = false;
+    private removeConnectionHighlightMouseupListener?: () => void;
+    private removeConnectionHighlightMousemoveListener?: () => void;
 
     formData!: any;
     formError: any = {
@@ -211,6 +213,9 @@ export class EnergyDrawflowComponent {
         this.editor.on('connectionCreated', (connection: any) => {
             console.log('Drawflow event: connectionCreated');
             this.toastService.info('Drawflow event: connectionCreated');
+            this.editor.connection_ele?.classList.remove(
+                'connection-preview',
+            );
 
             connection = {
                 input_node: connection.input_id,
@@ -304,8 +309,155 @@ export class EnergyDrawflowComponent {
         });
 
         this.connectionMagneticSnap();
+        this.setupConnectionHighlighting();
 
         this.manageDrawflowMovementPossibility();
+    }
+
+    private setupConnectionHighlighting() {
+        this.editor.container.addEventListener(
+            'mousedown',
+            (event: MouseEvent) => {
+                const target = event.target as HTMLElement;
+                const port = target.closest<HTMLElement>('.input, .output');
+
+                if (port) {
+                    if (port.classList.contains('input')) {
+                        event.preventDefault();
+                        event.stopImmediatePropagation();
+                        this.clearConnectionHighlighting();
+                        return;
+                    }
+
+                    if (port.classList.contains('fixed')) {
+                        event.preventDefault();
+                        event.stopImmediatePropagation();
+                        this.clearConnectionHighlighting();
+                        return;
+                    }
+
+                    this.highlightPossibleConnections(port);
+                } else {
+                    this.clearConnectionHighlighting();
+                }
+            },
+            true,
+        );
+
+        this.editor.container.addEventListener(
+            'touchstart',
+            (event: TouchEvent) => {
+                const target = event.target as HTMLElement;
+
+                if (target.closest('.input')) {
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    this.clearConnectionHighlighting();
+                }
+            },
+            true,
+        );
+
+        this.removeConnectionHighlightMousemoveListener = this.renderer.listen(
+            'window',
+            'mousemove',
+            () => this.markActiveConnectionPreview(),
+        );
+        this.removeConnectionHighlightMouseupListener = this.renderer.listen(
+            'window',
+            'mouseup',
+            () => this.clearConnectionHighlighting(),
+        );
+    }
+
+    private markActiveConnectionPreview() {
+        if (this.editor.connection && this.editor.connection_ele) {
+            this.editor.connection_ele.classList.add('connection-preview');
+        }
+    }
+
+    private highlightPossibleConnections(startPort: HTMLElement) {
+        this.clearConnectionHighlighting();
+
+        const startNodeElement = startPort.closest<HTMLElement>('.drawflow-node');
+        const startNodeId = Number(startNodeElement?.id.split('node-')[1]);
+        const startNode = this.getNodeById(startNodeId);
+        const startSide = startPort.classList.contains('input')
+            ? 'input'
+            : 'output';
+
+        if (!startNodeElement || !startNode) return;
+
+        const startPortName = Object.keys(
+            startSide === 'input' ? startNode.inputs : startNode.outputs,
+        ).find((name) => startPort.classList.contains(name));
+
+        if (!startPortName) return;
+
+        this.editor.container.classList.add('connection-mode');
+        startNodeElement.classList.add('connection-origin');
+        startPort.classList.add('connection-source-port');
+
+        if (!this.isPortAvailable(startNode, startSide, startPortName)) return;
+
+        const targetSide = startSide === 'input' ? 'output' : 'input';
+        const nodes = this.editor.drawflow.drawflow[this.editor.module].data;
+
+        Object.values(nodes).forEach((node) => {
+            if (
+                node.id === startNode.id ||
+                !this.isConnectionThroughBus(startNode, node)
+            ) {
+                return;
+            }
+
+            const ports = targetSide === 'input' ? node.inputs : node.outputs;
+            const nodeElement = document.getElementById(`node-${node.id}`);
+
+            if (!nodeElement) return;
+
+            Object.keys(ports).forEach((portName) => {
+                if (!this.isPortAvailable(node, targetSide, portName)) return;
+
+                const portElement = Array.from(
+                    nodeElement.querySelectorAll<HTMLElement>(
+                        targetSide === 'input' ? '.input' : '.output',
+                    ),
+                ).find((port) => port.classList.contains(portName));
+
+                if (portElement) {
+                    nodeElement.classList.add('connection-possible');
+                    portElement.classList.add('connection-port-possible');
+                }
+            });
+        });
+    }
+
+    private isPortAvailable(
+        node: DrawflowNode,
+        side: 'input' | 'output',
+        portName: string,
+    ) {
+        if (node.data.type === 'bus') return true;
+
+        const ports = side === 'input' ? node.inputs : node.outputs;
+        return ports[portName]?.connections.length === 0;
+    }
+
+    private clearConnectionHighlighting() {
+        this.editor.container.classList.remove('connection-mode');
+        this.editor.container
+            .querySelectorAll(
+                '.connection-origin, .connection-possible, .connection-source-port, .connection-port-possible',
+            )
+            .forEach((element) => {
+                element.classList.remove(
+                    'connection-origin',
+                    'connection-possible',
+                    'connection-source-port',
+                    'connection-port-possible',
+                );
+            });
     }
 
     private loadCurrentDrawflow() {
@@ -400,12 +552,11 @@ export class EnergyDrawflowComponent {
                 )?.name;
                 portEl.setAttribute('title', portName ?? inputName);
 
-                // DEFAULT STATE
-                if (input.connections.length === 0) {
-                    portEl.classList.add('disabled');
-                } else {
-                    portEl.classList.remove('disabled');
-                }
+                portEl.classList.remove('disabled');
+                portEl.classList.toggle(
+                    'fixed',
+                    node.data.type !== 'bus' && input.connections.length > 0,
+                );
             });
 
             Object.keys(node.outputs).forEach((outputName) => {
@@ -422,12 +573,11 @@ export class EnergyDrawflowComponent {
                 )?.name;
                 portEl.setAttribute('title', portName ?? outputName);
 
-                // DEFAULT STATE
-                if (output.connections.length === 0) {
-                    portEl.classList.add('un_used');
-                } else {
-                    portEl.classList.remove('un_used');
-                }
+                portEl.classList.remove('un_used');
+                portEl.classList.toggle(
+                    'fixed',
+                    node.data.type !== 'bus' && output.connections.length > 0,
+                );
             });
         });
     }
@@ -1038,9 +1188,8 @@ export class EnergyDrawflowComponent {
 
     // rule #1
     isConnectionThroughBus(nodeIn: DrawflowNode, nodeOut: DrawflowNode) {
-        return nodeIn.data['type'] === 'bus' || nodeOut.data['type'] === 'bus'
-            ? true
-            : false;
+        return (nodeIn.data['type'] === 'bus') !==
+            (nodeOut.data['type'] === 'bus');
     }
 
     // rule #3
@@ -1049,24 +1198,15 @@ export class EnergyDrawflowComponent {
         nodeIn: DrawflowNode,
         nodeOut: DrawflowNode,
     ) {
-        // rule #5 - exception for bus
-        if (nodeIn.data['type'] === 'bus' && nodeOut.data['type'] === 'bus')
-            return true;
-        else {
-            const inputConnections =
-                nodeIn.inputs[connection.input_port].connections;
-            const outputConnections =
-                nodeOut.outputs[connection.output_port].connections;
+        const inputConnections =
+            nodeIn.inputs[connection.input_port].connections;
+        const outputConnections =
+            nodeOut.outputs[connection.output_port].connections;
 
-            return (
-                (nodeIn.data['type'] !== 'bus' && inputConnections.length <= 1
-                    ? true
-                    : false) ||
-                (nodeOut.data['type'] !== 'bus' && outputConnections.length <= 1
-                    ? true
-                    : false)
-            );
-        }
+        return (
+            (nodeIn.data['type'] === 'bus' || inputConnections.length <= 1) &&
+            (nodeOut.data['type'] === 'bus' || outputConnections.length <= 1)
+        );
     }
 
     removeSingleConnection(connection: {
@@ -1615,7 +1755,6 @@ export class EnergyDrawflowComponent {
         const rotation = rotationClass
             ? Number(rotationClass.substring('ui-rotated-'.length))
             : 0;
-        const imageElement = nodeElement.querySelector<HTMLElement>('.img');
         const ports = nodeElement.querySelectorAll<HTMLElement>(
             '.input, .output',
         );
@@ -1630,49 +1769,23 @@ export class EnergyDrawflowComponent {
         const height = nodeElement.offsetHeight;
         const nodeRect = nodeElement.getBoundingClientRect();
         const zoom = this.editor.zoom || 1;
-        const radians = (rotation * Math.PI) / 180;
-        const cos = Math.cos(radians);
-        const sin = Math.sin(radians);
-
-        if (imageElement) {
-            imageElement.style.transform =
-                rotation || flipped
-                    ? `rotate(${rotation}deg) scaleX(${flipped ? -1 : 1})`
-                    : '';
-            imageElement.style.transformOrigin = 'center';
-        }
 
         ports.forEach((port) => {
-            let originalPosition = this.originalPortPositions.get(port);
-            if (!originalPosition) {
-                const portRect = port.getBoundingClientRect();
-                originalPosition = {
-                    x:
-                        (portRect.left +
-                            portRect.width / 2 -
-                            nodeRect.left) /
-                        zoom,
-                    y:
-                        (portRect.top +
-                            portRect.height / 2 -
-                            nodeRect.top) /
-                        zoom,
-                };
-                this.originalPortPositions.set(port, originalPosition);
-            }
+            if (this.originalPortPositions.has(port)) return;
 
-            const dx =
-                (originalPosition.x - width / 2) * (flipped ? -1 : 1);
-            const dy = originalPosition.y - height / 2;
-            const x = width / 2 + dx * cos - dy * sin;
-            const y = height / 2 + dx * sin + dy * cos;
-
-            port.style.position = 'absolute';
-            port.style.left = `${x - port.offsetWidth / 2}px`;
-            port.style.top = `${y - port.offsetHeight / 2}px`;
-            port.style.right = 'auto';
-            port.style.bottom = 'auto';
-            port.style.margin = '0';
+            const portRect = port.getBoundingClientRect();
+            this.originalPortPositions.set(port, {
+                x:
+                    (portRect.left +
+                        portRect.width / 2 -
+                        nodeRect.left) /
+                    zoom,
+                y:
+                    (portRect.top +
+                        portRect.height / 2 -
+                        nodeRect.top) /
+                    zoom,
+            });
         });
 
         nodeElement
@@ -1685,6 +1798,41 @@ export class EnergyDrawflowComponent {
                 portGroup.style.left = 'auto';
             });
 
+        ports.forEach((port) => {
+            const originalPosition = this.originalPortPositions.get(port);
+            if (!originalPosition) return;
+
+            const normalizedX = originalPosition.x / width;
+            const normalizedY = originalPosition.y / height;
+            const x = flipped ? 1 - normalizedX : normalizedX;
+            let rotatedX: number;
+            let rotatedY: number;
+
+            switch (rotation) {
+                case 90:
+                    rotatedX = 1 - normalizedY;
+                    rotatedY = x;
+                    break;
+                case 180:
+                    rotatedX = 1 - x;
+                    rotatedY = 1 - normalizedY;
+                    break;
+                case 270:
+                    rotatedX = normalizedY;
+                    rotatedY = 1 - x;
+                    break;
+                default:
+                    rotatedX = x;
+                    rotatedY = normalizedY;
+            }
+
+            port.style.position = 'absolute';
+            port.style.left = `${rotatedX * width - port.offsetWidth / 2}px`;
+            port.style.top = `${rotatedY * height - port.offsetHeight / 2}px`;
+            port.style.right = 'auto';
+            port.style.bottom = 'auto';
+            port.style.margin = '0';
+        });
     }
 
     private scheduleConnectionRedraw() {
@@ -2317,6 +2465,8 @@ export class EnergyDrawflowComponent {
     }
 
     ngOnDestroy() {
+        this.removeConnectionHighlightMouseupListener?.();
+        this.removeConnectionHighlightMousemoveListener?.();
         this.scenarioService.clearDrawflowHistory();
     }
 }
