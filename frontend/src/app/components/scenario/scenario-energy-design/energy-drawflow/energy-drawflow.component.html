@@ -29,7 +29,7 @@
                         (click)="editor.zoom_in()"
                     ></i>
                     <i
-                        class="zoom-reset"
+                        class="refresh"
                         title="Zoom Reset"
                         (click)="editor.zoom_reset()"
                     ></i>
@@ -216,6 +216,29 @@
                     <span> Edit</span>
                     <i
                         class="edit"
+                        *ngIf="contextmenu.direction === 'right'"
+                    ></i>
+                </div>
+
+                <div
+                    class="list-group-item list-group-item-action d-flex justify-content-between"
+                    *ngIf="contextmenu.nodeType === 'genericStorage'"
+                    (click)="flipSelectedNode()"
+                >
+                    <span> Flip</span>
+                    <i
+                        class="refresh"
+                        *ngIf="contextmenu.direction === 'right'"
+                    ></i>
+                </div>
+
+                <div
+                    class="list-group-item list-group-item-action d-flex justify-content-between"
+                    (click)="rotateSelectedNode()"
+                >
+                    <span> Rotate 90°</span>
+                    <i
+                        class="rotate-right"
                         *ngIf="contextmenu.direction === 'right'"
                     ></i>
                 </div>
